@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanneer stop je met zichtbaar zijn?</title>
+  <meta name="description" content="Een interactieve ervaring over antisemitisme in Nederland en de zichtbaarheid van Joods leven in Amsterdam." />
+
+  <!-- Eén lettertypefamilie voor het hele verhaal: Frank Ruhl Libre,
+       de Latijnse uitvoering van de klassieke Hebreeuwse drukletter Frank-Rühl -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       ICOONSYSTEEM: één set SVG-symbolen, hergebruikt via <use>.
+       Lijnstijl past bij de serif-typografie; davidster en vlam
+       zijn gevuld voor nadruk.
+       ============================================================ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Davidster (Magen David) -->
+      <symbol id="ic-star" viewBox="0 0 24 24">
+        <path d="M12 2.2 14.9 7.2 20.6 7.2 17.75 12 20.6 16.8 14.9 16.8 12 21.8 9.1 16.8 3.4 16.8 6.25 12 3.4 7.2 9.1 7.2 Z"
+              fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+      </symbol>
+      <!-- Davidster als keuze-markering: vult zich wanneer gekozen (fill-opacity via CSS) -->
+      <symbol id="ic-star-mark" viewBox="0 0 24 24">
+        <path d="M12 2.2 14.9 7.2 20.6 7.2 17.75 12 20.6 16.8 14.9 16.8 12 21.8 9.1 16.8 3.4 16.8 6.25 12 3.4 7.2 9.1 7.2 Z"
+              fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      </symbol>
+      <!-- Vlam -->
+      <symbol id="ic-flame" viewBox="0 0 24 24">
+        <path d="M12 2c.6 3.4-1.8 4.9-3.3 7C7.1 10.9 6.5 12.7 6.5 14.5a5.5 5.5 0 0 0 11 0c0-2.2-1-3.8-2.2-5.2-.3 1.2-1.1 1.8-1.8 1.9.9-2.2.3-5.4-1.5-9.2Z"
+              fill="currentColor"/>
+        <path d="M12 21a2.7 2.7 0 0 0 2.7-2.7c0-1.6-1.4-2.4-1.8-3.7-.6 1-1.5 1.2-2.1 1.6.4-1 .1-2.2-.6-3.1-.6.8-1.4 1.6-1.4 3.1A2.7 2.7 0 0 0 12 21Z"
+              fill="var(--nachthemel-diep)" opacity="0.35"/>
+      </symbol>
+      <!-- Synagoge -->
+      <symbol id="ic-syn" viewBox="0 0 24 24">
+        <path d="M12 2.6 13 4.2 11 4.2Z" fill="currentColor"/>
+        <path d="M12 5v3M10.5 6.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M5 21V10l7-4 7 4v11" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M10 21v-4a2 2 0 0 1 4 0v4" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M3.5 21h17" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+      <!-- School -->
+      <symbol id="ic-sch" viewBox="0 0 24 24">
+        <path d="M4 21V8l8-4.5L20 8v13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M3 21h18" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <rect x="9" y="13" width="6" height="8" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M12 3.5v3M12 6l3 .9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      </symbol>
+      <!-- Gemeenschap -->
+      <symbol id="ic-gem" viewBox="0 0 24 24">
+        <circle cx="8" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="16" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M3.5 19c0-2.8 2-4.5 4.5-4.5S12.5 16.2 12.5 19" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M11.5 19c0-2.8 2-4.5 4.5-4.5s4.5 1.7 4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+      <!-- Herinnering (gedenkkaars) -->
+      <symbol id="ic-mon" viewBox="0 0 24 24">
+        <path d="M12 3c.5 2-1 2.8-1 4.2A1.7 1.7 0 0 0 12 9a1.7 1.7 0 0 0 1-3C12.8 5 12.4 4 12 3Z" fill="currentColor"/>
+        <rect x="9.2" y="10.5" width="5.6" height="9" rx="0.8" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M7 20.5h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+      <!-- Eten & cultuur (kiddoesjbeker) -->
+      <symbol id="ic-eet" viewBox="0 0 24 24">
+        <path d="M7.5 4h9l-1 8a3.5 3.5 0 0 1-7 0Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M12 15.5V20M8.5 20h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+      <!-- Kandelaar / chanoekia -->
+      <symbol id="ic-menorah" viewBox="0 0 24 24">
+        <path d="M12 8v9M4 11v6M6 11v6M8 11v6M10 11v6M14 11v6M16 11v6M18 11v6M20 11v6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" fill="none"/>
+        <path d="M4 11c0-1 8-1 8-3 0 2 8 2 8 3" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        <path d="M7 20h10M12 17v3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+      <!-- Schild / beveiliging -->
+      <symbol id="ic-shield" viewBox="0 0 24 24">
+        <path d="M12 3 19 6v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+      </symbol>
+      <!-- Gesprek / bericht -->
+      <symbol id="ic-chat" viewBox="0 0 24 24">
+        <path d="M4 5h16v11H8l-4 4Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+      </symbol>
+      <!-- Werk -->
+      <symbol id="ic-work" viewBox="0 0 24 24">
+        <rect x="3" y="7" width="18" height="13" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      </symbol>
+      <!-- Online / scherm -->
+      <symbol id="ic-screen" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="12" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      </symbol>
+      <!-- Festival / ticket -->
+      <symbol id="ic-ticket" viewBox="0 0 24 24">
+        <path d="M4 7h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+        <path d="M12 7v10" stroke="currentColor" stroke-width="1.2" stroke-dasharray="1.5 2"/>
+      </symbol>
+      <!-- Mezoeza: kokertje aan de deurpost met de letter sjin -->
+      <symbol id="ic-mezuzah" viewBox="0 0 24 24">
+        <rect x="9" y="3" width="6" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M10.4 8.5v3.2c0 .7 1.2.7 1.2 0V9m0 2.7c0 .7 1.2.7 1.2 0V8.5m0 3.2c0 .7 1.2.7 1.2 0V9" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+        <path d="M12 14.4v2.2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Tallit-sluier: subtiele streeppatronen van een gebedssjaal,
+       als textuur over de hele ervaring. Per sectie ingekleurd. -->
+  <div class="tallit-veil" aria-hidden="true"></div>
+
+  <!-- Shofar-geluidsknop: standaard uit. De staat blijkt uit het mute-teken
+       (uit) versus de organische geluidsgolven (aan), niet alleen uit kleur. -->
+  <button class="shofar" id="soundToggle" type="button" aria-pressed="false"
+          aria-label="Geluid inschakelen" title="Geluid aan/uit">
+    <span class="shofar__stage">
+      <svg class="shofar__svg" viewBox="0 0 88 56" aria-hidden="true">
+        <defs>
+          <linearGradient id="shofarGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f3d27e"/>
+            <stop offset="45%" stop-color="#d9a441"/>
+            <stop offset="100%" stop-color="#9c6b25"/>
+          </linearGradient>
+        </defs>
+        <!-- Organische geluidsgolven uit de opening (links), alleen zichtbaar als aan -->
+        <g class="shofar__waves" fill="none" stroke="#f0cf85" stroke-width="2.6" stroke-linecap="round">
+          <path class="shofar__wave shofar__wave--1" d="M15 15 C 9 19, 9 27, 15 31" />
+          <path class="shofar__wave shofar__wave--2" d="M11 13 C 2 18, 2 29, 11 34" />
+          <path class="shofar__wave shofar__wave--3" d="M8 12 C -3 17, -3 30, 8 35" />
+        </g>
+        <!-- De shofar (ramshoorn): warm goud/bruin met donkere outline -->
+        <g class="shofar__horn">
+          <path class="shofar__body"
+                d="M10 20
+                   C 7 28, 9 39, 16 42
+                   C 25 38, 32 34, 42 31
+                   C 55 27, 67 26, 79 27
+                   C 81.5 27.2, 81.5 26, 79.5 25.2
+                   C 67 21, 54 20.5, 43 22.5
+                   C 33 24.2, 24 23.5, 18 18
+                   C 15 15.5, 11.5 16.5, 10 20 Z"/>
+          <!-- mondstuk -->
+          <circle class="shofar__mouth" cx="80" cy="26.2" r="2.8"/>
+          <!-- glansrand voor hover-glinstering -->
+          <path class="shofar__shine"
+                d="M16 18 C 30 12, 52 12, 72 20"
+                fill="none" stroke="#fff4d6" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <!-- Mute-teken bij de opening, alleen zichtbaar als uit -->
+        <line class="shofar__slash" x1="4" y1="18" x2="22" y2="40"
+              stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="shofar__label" id="soundLabel">Geluid uit</span>
+  </button>
+
+  <!-- Dunne voortgangslijn bovenaan -->
+  <div class="progressbar" aria-hidden="true"><div class="progressbar__fill" id="progressFill"></div></div>
+
+  <main>
+
+    <!-- ============================================================
+         INTRO: nacht boven de stad
+         ============================================================ -->
+    <section class="scene intro" id="s-intro" aria-labelledby="introTitle">
+      <div class="intro__bg" aria-hidden="true">
+        <div class="intro__sky"></div>
+        <div class="intro__houses"></div>
+        <div class="intro__water"></div>
+      </div>
+
+      <div class="wrap intro__content">
+        <p class="kicker reveal">Over antisemitisme in Nederland</p>
+        <h1 class="intro__title reveal" id="introTitle">
+          <span class="intro__quotemark" aria-hidden="true">&ldquo;</span>
+          Wanneer stop je met zichtbaar zijn?
+        </h1>
+        <p class="intro__sub intro__sub--accent reveal">
+          Geen enkele keuze lijkt groot. Tot je ziet wat het met je doet.
+        </p>
+      </div>
+
+      <div class="scroll-line reveal" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============================================================
+         JOODS LEVEN IN AMSTERDAM: de stad bij nacht, vol licht
+         ============================================================ -->
+    <section class="scene life" id="s-life" aria-labelledby="lifeTitle">
+      <div class="wrap">
+        <h2 class="display display--light reveal" id="lifeTitle">Joods leven in Amsterdam</h2>
+        <p class="lede lede--light reveal">
+          Eeuwenlang overal in de stad. Elk lichtpunt is een plek waar Joods leven
+          zichtbaar is, of was.
+        </p>
+        <div class="counter counter--light reveal" role="status">
+          <span class="counter__num" id="counterLife" data-target="127">0</span>
+          <span class="counter__label">plekken van Joods leven<br />in Amsterdam</span>
+        </div>
+      </div>
+
+      <!-- Vol-brede kaart op basis van echte buurtdata, geen kader -->
+      <div class="citymap" id="mapLife" aria-label="Kaart van Amsterdam met lichtpunten van Joods leven"></div>
+
+      <div class="wrap">
+        <ul class="legend reveal" aria-label="Legenda van categorieën">
+          <li class="legend__item legend__item--syn"><svg class="legend__icon" aria-hidden="true"><use href="#ic-syn"/></svg>Synagogen</li>
+          <li class="legend__item legend__item--sch"><svg class="legend__icon" aria-hidden="true"><use href="#ic-sch"/></svg>Scholen</li>
+          <li class="legend__item legend__item--gem"><svg class="legend__icon" aria-hidden="true"><use href="#ic-gem"/></svg>Gemeenschap</li>
+          <li class="legend__item legend__item--mon"><svg class="legend__icon" aria-hidden="true"><use href="#ic-mon"/></svg>Herinnering</li>
+          <li class="legend__item legend__item--eet"><svg class="legend__icon" aria-hidden="true"><use href="#ic-eet"/></svg>Eten &amp; cultuur</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EERSTE VERSTORING: meldingen die binnenkomen
+         ============================================================ -->
+    <section class="scene alerts" id="s-alerts" aria-label="Nieuwsmeldingen komen binnen">
+      <div class="alerts__sticky" id="alertsSticky">
+        <!-- Groot, subtiel schild: beveiliging onder dreiging -->
+        <svg class="alerts__glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-shield"/></svg>
+
+        <div class="wrap alerts__inner">
+          <p class="alerts__scene" id="alertsScene">
+            Een gewone ochtend.<br />Je telefoon ligt naast je koffie.
+          </p>
+
+          <!-- Meldingen worden hier door script.js ingevoegd -->
+          <div class="alerts__stack" id="alertsStack" role="log" aria-live="polite"></div>
+
+          <p class="alerts__after" id="alertsAfter">
+            Je leest het. Je scrolt verder.<br />
+            <span>Het went sneller dan je denkt.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DE STROOM: doorlopend overzicht van incidenten, 2025 en 2026
+         ============================================================ -->
+    <section class="scene scene--paper stream" id="s-stream" aria-labelledby="streamTitle">
+      <!-- Tallit-band: de gebedssjaal is perkamentkleurig met blauwe strepen -->
+      <div class="tallit-band" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <header class="stream__head reveal">
+          <p class="stream__live"><span class="stream__livedot" aria-hidden="true"></span>Doorlopend bijgewerkt</p>
+          <h2 class="display" id="streamTitle">Antisemitisme in Nederland</h2>
+          <p class="lede">
+            Losse berichten blijken samen een patroon. Alles hieronder gebeurde de
+            afgelopen anderhalf jaar.
+          </p>
+        </header>
+
+        <!-- Cijferstrook over 2025 en 2026, aanpasbaar in de HTML -->
+        <div class="stats reveal">
+          <!-- Groot vuur-symbool: de ernst achter de cijfers -->
+          <svg class="stats__flame" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-flame"/></svg>
+          <div class="stat">
+            <span class="stat__num">867</span>
+            <span class="stat__label">politieregistraties in 2025. Bijna zeventien per week</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">26%</span>
+            <span class="stat__label">van alle discriminatiezaken bij het OM is antisemitisch</span>
+          </div>
+          <div class="stat">
+            <span class="stat__num">0,3%</span>
+            <span class="stat__label">zo klein is het aandeel Joden in Nederland. Lees die twee cijfers nog eens</span>
+          </div>
+        </div>
+
+        <!-- Nieuwsfeed: items staan in script.js (NEWS_FEED).
+             Na de vaste items blijven kleinere meldingen binnendruppelen. -->
+        <div class="feed" id="feed"></div>
+
+        <p class="feed__more" id="feedMore" hidden>&hellip; en het gaat door.</p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         BERICHTEN: het komt ook persoonlijk binnen
+         ============================================================ -->
+    <section class="scene inbox" id="s-inbox" aria-labelledby="inboxTitle">
+      <div class="inbox__noise" id="inboxNoise" aria-hidden="true"></div>
+      <div class="wrap inbox__grid">
+        <div class="inbox__copy">
+          <svg class="inbox__glyph" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-chat"/></svg>
+          <h2 class="display display--light reveal" id="inboxTitle">
+            Het zijn niet alleen<br />nieuwsberichten.
+          </h2>
+          <p class="lede lede--light reveal">
+            Voor wie herkenbaar Joods is, komt het ook persoonlijk binnen. Oude
+            complottheorieën, nieuwe dreigementen. Van vreemden, en soms van
+            bekenden.
+          </p>
+        </div>
+
+        <!-- Berichten verschijnen los in de ruimte, alsof ze hier binnenkomen -->
+        <div class="inbox__feed" id="inboxFeed" role="log" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DE KEUZES: stel je voor dat jij Joods bent
+         ============================================================ -->
+    <section class="scene scene--paper choices" id="s-choices" aria-labelledby="choicesTitle">
+      <div class="tallit-band" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <header class="choices__head reveal">
+          <p class="choices__kicker"><svg class="choices__kicker-icon" aria-hidden="true"><use href="#ic-flame"/></svg>Een vragenvuur</p>
+          <p class="choices__premise"><svg class="choices__premise-icon" aria-hidden="true"><use href="#ic-star"/></svg>Stel je voor: jij bent Joods. Vandaag, in Nederland.</p>
+          <h2 class="display" id="choicesTitle">Wat zou jij doen?</h2>
+          <p class="lede">
+            Vijf vragen, kort op elkaar. Beeld je bij elke vraag in dat het over jouw
+            leven gaat, en kies eerlijk.
+          </p>
+        </header>
+
+        <!-- Keuzes worden door script.js gegenereerd vanuit één databron -->
+        <div class="qlist" id="qlist"></div>
+
+        <div class="meter reveal" aria-label="Hoeveel ruimte blijft er over om zichtbaar te zijn">
+          <div class="meter__head">
+            <span class="meter__label">Hoeveel ruimte blijft er over om zichtbaar te zijn?</span>
+            <span class="meter__value" data-meter-value>100%</span>
+          </div>
+          <div class="meter__track"><div class="meter__fill" data-meter-fill></div></div>
+        </div>
+
+        <p class="choices__outro reveal">
+          Elke keuze is begrijpelijk. Maar elke keuze maakt de ruimte om zichtbaar te zijn
+          iets kleiner.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         VERDWIJNING: de kaart dooft (sticky, scroll-gestuurd)
+         ============================================================ -->
+    <section class="scene vanish" id="s-vanish" aria-label="De lichtpunten op de kaart doven">
+      <div class="vanish__sticky">
+        <div class="wrap vanish__head">
+          <h2 class="display display--light">Joods leven wordt onzichtbaar.</h2>
+          <p class="lede lede--light">Niet omdat het er niet meer is. Maar omdat het zich moet terugtrekken.</p>
+          <div class="counter counter--light" role="status">
+            <span class="counter__num" id="counterVanish">127</span>
+            <span class="counter__label">zichtbare plekken</span>
+          </div>
+        </div>
+        <div class="citymap citymap--vanish" id="mapVanish" aria-label="Dezelfde kaart van Amsterdam, waarop de lichtpunten doven"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         JOUW ROUTE: terugblik op je keuzes
+         ============================================================ -->
+    <section class="scene route" id="s-route" aria-labelledby="routeTitle">
+      <div class="wrap">
+        <header class="route__head reveal">
+          <h2 class="display display--light" id="routeTitle">Dit waren jouw antwoorden.</h2>
+          <p class="lede lede--light">
+            Vijf situaties, vijf keuzes. Samen vormen ze een route. Niet van goed of
+            fout, maar van hoeveel ruimte er overblijft.
+          </p>
+        </header>
+
+        <div class="route__grid">
+          <div class="route__timeline">
+            <span class="route__line" id="routeLine" aria-hidden="true"></span>
+            <ol class="route__list" id="routeList" aria-label="Samenvatting van je keuzes"></ol>
+          </div>
+
+          <aside class="route__aside reveal">
+            <div class="meter meter--big" aria-label="Hoeveel ruimte blijft er over om zichtbaar te zijn">
+              <div class="meter__head">
+                <span class="meter__label">Ruimte om zichtbaar te zijn</span>
+                <span class="meter__value" data-meter-value>100%</span>
+              </div>
+              <div class="meter__track"><div class="meter__fill" data-meter-fill></div></div>
+              <p class="meter__scale" aria-hidden="true"><span>terugtrekken</span><span>zichtbaar</span></p>
+            </div>
+            <p class="route__disclaimer">
+              Dit is geen beoordeling. Het laat zien hoe omstandigheden keuzes
+              beïnvloeden, en hoe begrijpelijke keuzes samen iets wegnemen.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         EINDE: één laatste lichtpunt
+         ============================================================ -->
+    <section class="scene ending" id="s-ending" aria-labelledby="endTitle">
+      <div class="wrap ending__inner">
+        <h2 class="display display--light ending__quote reveal" id="endTitle">
+          Geen enkele keuze leek groot.
+        </h2>
+        <p class="ending__sub reveal">
+          <em>Maar samen bepalen ze hoeveel ruimte iemand voelt om zichzelf te zijn.</em>
+        </p>
+
+        <p class="ending__body reveal">
+          Zo werkt antisemitisme. Niet alleen in geweld en bekladding, maar in de stille
+          terugtrekking die volgt. Een ketting onder een trui. Een naam die niet valt.
+          Een kandelaar achter het gordijn.
+        </p>
+
+        <p class="ending__question reveal">Wanneer wordt een incident een patroon?</p>
+
+        <footer class="ending__footer reveal">
+          <span>Nederland registreerde de afgelopen jaren recordaantallen antisemitische incidenten. Het werkelijke aantal ligt altijd hoger.</span>
+          <span>Meesterproef Visual Interface Design</span>
+          <span class="ending__maker">Gemaakt door Daniel Prins</span>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Zwevende tooltip voor de kaart -->
+  <div class="map-tooltip" id="mapTooltip" role="tooltip" hidden></div>
+
+  <!-- Herbruikbaar detailpaneel: voor kaartlocaties en nieuwsartikelen -->
+  <div class="panel-overlay" id="panelOverlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle" tabindex="-1">
+      <button class="panel__close" id="panelClose" type="button" aria-label="Sluiten">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <div class="panel__body" id="panelBody"></div>
+    </div>
+  </div>
+
+  <script src="audio-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
