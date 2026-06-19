@@ -1771,6 +1771,8 @@ main { position: relative; z-index: 1; }
 .panel--news .panel__body {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  max-height: 86vh;
+  overflow-y: auto;
 }
 .panel__photo { background: #11212e; min-height: 100%; }
 .panel__photo img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 260px; max-height: 86vh; }
@@ -1781,8 +1783,9 @@ main { position: relative; z-index: 1; }
 body.is-panel-open { overflow: hidden; }
 
 @media (max-width: 720px) {
-  .panel--news .panel__body { grid-template-columns: 1fr; }
-  .panel__photo img { min-height: 200px; max-height: 38vh; }
+  .panel--news .panel__body { grid-template-columns: 1fr; max-height: 82vh; }
+  .panel__photo { min-height: 0; }
+  .panel__photo img { min-height: 160px; max-height: 32vh; }
 }
 
 @media (prefers-reduced-motion: reduce) {
